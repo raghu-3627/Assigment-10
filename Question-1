@@ -1,0 +1,51 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Item {
+    int ID;
+    string name;
+    float cost;
+    
+};
+ 
+ int main(){
+     Item items[8];
+     int i;
+     int j;
+    float totalcost = 0.0;
+     cout << "enter the required info of the items:--" <<'\n';
+     
+     for(i = 0; i < 8; i++){
+         cout << "item - " << i + 1 << '\n';
+         cout << "enter ID: ";
+         cin >> items[i].ID;
+         cout << "enter name: ";
+         cin >> items[i].name;
+         cout << "enter cost: ";
+         cin >> items[i].cost;
+         totalcost += items[i].cost;
+     }
+     
+     for(i = 0; i < 8; i++){
+         for(j = 0; j < 8 - i - 1; j++){
+         if (items[j].cost < items[j + 1].cost) {
+                Item temp = items[j];
+                items[j] = items[j + 1];
+                items[j + 1] = temp;
+            }
+        }
+    }
+
+    cout << "\nItems sorted in descending order of cost:\n";
+    cout << "----------------------------------------\n";
+    cout << "ID\tName\tCost\n";
+    cout << "----------------------------------------\n";
+    for (int i = 0; i < 8; i++) {
+        cout << items[i].ID << "\t" << items[i].name << "\t" << items[i].cost << endl;
+    }
+    float avgCost = totalcost / 8.0;
+    cout << "\nAverage cost of all items: " << avgCost << endl;
+
+  return 0; 
+  }
